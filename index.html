@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a0b0f">
+  <title>游戏作品集 · Game Reel</title>
+  <link rel="stylesheet" href="assets/show.css">
+  <meta name="description" content="10 部游戏实机演示、60 秒集锦和 5 款网页试玩。支持手机触屏和电脑键鼠。">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <main class="showcase" id="showcase">
+    <section class="feature" aria-labelledby="featureTitle">
+      <div class="artwork" id="artwork" aria-hidden="true"></div>
+      <header class="masthead">
+        <div class="identity">
+          <div class="wordmark" aria-hidden="true"><span class="mark"></span>GAME REEL</div>
+          <h1>游戏作品集</h1>
+        </div>
+        <div class="utilities">
+          <button class="capsule glass" id="showReel">
+            <i class="icon movie" aria-hidden="true"></i>60 秒集锦
+          </button>
+          <button class="round glass fullscreen" id="expand" aria-label="全屏展示" title="全屏展示">
+            <i class="icon expand" aria-hidden="true"></i>
+          </button>
+        </div>
+      </header>
+
+      <div class="stage" id="stage">
+        <div class="copy">
+          <div id="details" aria-live="polite" aria-atomic="true">
+            <div class="meta">
+              <span class="category" id="featureType"></span>
+              <span id="engine"></span>
+              <span class="model"><span class="ai-label">AI</span><span id="featureModel"></span></span>
+              <span class="running-time"><i class="icon clock" aria-hidden="true"></i><time id="featureTime"></time></span>
+            </div>
+            <h2 id="featureTitle"></h2>
+            <div id="intro">
+              <p id="highlight"></p>
+              <p id="synopsis"></p>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="action primary" id="playTitle">
+              <i class="icon play" aria-hidden="true"></i>播放实机
+            </button>
+            <a class="action glass" id="tryGame" target="_blank" rel="noopener" hidden>
+              <i class="icon gamepad" aria-hidden="true"></i><span>网页试玩</span>
+            </a>
+            <a class="action glass" id="caseLink" target="_blank" rel="noopener noreferrer" hidden>
+              <i class="icon" aria-hidden="true"></i><span></span>
+            </a>
+            <button class="action glass" id="compareFilm" aria-haspopup="dialog" hidden>
+              <i class="icon compare" aria-hidden="true"></i>主片对照
+            </button>
+            <div id="references" class="references"></div>
+          </div>
+        </div>
+        <button id="releasePreview" class="release-preview" aria-haspopup="dialog" aria-controls="releaseViewer" hidden>
+          <img id="releaseThumb" alt="">
+          <span class="release-caption">
+            <i class="icon wechat" aria-hidden="true"></i>
+            <span id="releaseLabel"></span>
+            <i class="icon zoom-in" aria-hidden="true"></i>
+          </span>
+        </button>
+        <nav class="browse" aria-label="切换封面">
+          <span class="position" aria-hidden="true">
+            <b id="indexNow"></b><span class="line" id="indexLine"></span><span id="indexEnd"></span>
+          </span>
+          <button class="round glass" id="previous" aria-label="上一个作品" title="上一个作品">
+            <i class="icon chevron-left" aria-hidden="true"></i>
+          </button>
+          <button class="round glass" id="next" aria-label="下一个作品" title="下一个作品">
+            <i class="icon chevron-right" aria-hidden="true"></i>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <section class="library" aria-labelledby="listTitle">
+      <div class="library-heading">
+        <h2 id="listTitle">全部作品</h2>
+        <span id="totals"></span>
+        <span class="playable-count"><i class="icon gamepad" aria-hidden="true"></i><span id="playableCount"></span></span>
+        <button id="playAll">
+          <i class="icon playlist" aria-hidden="true"></i>全部连播
+        </button>
+      </div>
+      <ul id="films" class="films"></ul>
+    </section>
+    <noscript>请在支持 JavaScript 的浏览器中打开本页。</noscript>
+  </main>
+
+  <dialog id="releaseViewer" class="panel" aria-labelledby="releaseTitle">
+    <header class="panel-header">
+      <h2 id="releaseTitle"></h2>
+      <button class="round dismiss" aria-label="关闭截图" title="关闭截图">
+        <i class="icon close" aria-hidden="true"></i>
+      </button>
+    </header>
+    <img id="releaseImage" alt="">
+    <div class="panel-actions">
+      <span id="releaseInfo"></span>
+      <a id="releaseLink" class="action glass" target="_blank" rel="noopener noreferrer">
+        <span></span><i class="icon outgoing" aria-hidden="true"></i>
+      </a>
+    </div>
+  </dialog>
+  <dialog id="comparison" class="panel" aria-labelledby="comparisonTitle">
+    <header class="panel-header">
+      <h2 id="comparisonTitle">《续灯》在 Hy4 发布主片中的镜头</h2>
+      <button class="round dismiss" aria-label="关闭对照" title="关闭对照">
+        <i class="icon close" aria-hidden="true"></i>
+      </button>
+    </header>
+    <div class="frames">
+      <figure>
+        <img src="assets/hy4-film.webp" alt="小沙弥提着铜灯，跑过逐渐显现的古寺线稿。" loading="lazy">
+        <figcaption>腾讯混元 Hy4 发布主片 · 00:48</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/lantern-path.webp" alt="实机画面里，小沙弥奔向林荫下的山门。" loading="lazy">
+        <figcaption>《续灯》实机 · 林间参道</figcaption>
+      </figure>
+    </div>
+    <div class="panel-actions">
+      <a href="assets/licenses.txt" class="ref" target="_blank" rel="noopener">素材署名<i class="icon outgoing" aria-hidden="true"></i></a>
+      <a id="openRelease" class="action glass" target="_blank" rel="noopener noreferrer">
+        腾讯发布主片<i class="icon outgoing" aria-hidden="true"></i>
+      </a>
+      <button id="playLantern" class="action primary">
+        <i class="icon play" aria-hidden="true"></i>播放实机
+      </button>
+    </div>
+  </dialog>
+
+  <dialog class="theater" id="theater" aria-labelledby="filmTitle">
+    <div class="player-header">
+      <button id="back" class="round" aria-label="返回作品集" title="返回作品集 (Esc)">
+        <i class="icon back" aria-hidden="true"></i>
+      </button>
+      <div class="now-playing">
+        <h2 id="filmTitle"></h2>
+        <span id="filmPosition"></span>
+      </div>
+      <button id="fullClip" hidden>
+        <i class="icon play" aria-hidden="true"></i>观看完整版
+      </button>
+      <button class="continuous" id="continuous" role="switch" aria-checked="false">
+        连续播放<span class="switch" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <div class="viewport" id="viewport">
+      <video id="video" preload="metadata" playsinline webkit-playsinline x5-playsinline aria-labelledby="filmTitle" tabindex="-1" autofocus></video>
+      <div class="waiting" id="waiting" role="status" aria-label="载入视频" hidden></div>
+      <div class="message" id="message" hidden>
+        <p role="alert" id="failure"></p>
+        <button id="retry" class="action glass">重新加载</button>
+      </div>
+      <button class="resume" id="resume" aria-label="继续播放" hidden>
+        <i class="icon play" aria-hidden="true"></i>
+      </button>
+      <span class="reel-label" id="reelLabel" hidden></span>
+    </div>
+
+    <div class="player-controls">
+      <div class="scrubber" id="scrubber">
+        <input id="seek" class="slider" type="range" min="0" max="1" step=".01" value="0" aria-label="播放进度">
+        <div id="ticks" aria-hidden="true"></div>
+        <span id="seekTip" aria-hidden="true" hidden></span>
+      </div>
+      <div class="transport">
+        <button class="plain" id="skipBack" aria-label="上一部" title="上一部">
+          <i class="icon track-back" aria-hidden="true"></i>
+        </button>
+        <button class="plain" id="togglePlay" aria-label="播放" title="播放">
+          <i class="icon play" aria-hidden="true"></i>
+        </button>
+        <button class="plain" id="skipNext" aria-label="下一部" title="下一部">
+          <i class="icon track-next" aria-hidden="true"></i>
+        </button>
+        <div class="sound" id="sound">
+          <button class="plain" id="mute" aria-label="静音" title="静音 (M)">
+            <i class="icon volume" aria-hidden="true"></i>
+          </button>
+          <input id="volume" class="slider" type="range" min="0" max="1" step=".01" value=".8" aria-label="音量">
+        </div>
+        <span id="silentFilm" hidden>原片无声</span>
+        <div class="timing"><time id="elapsed">00:00</time><span>/</span><time id="duration"></time></div>
+        <button id="chapterButton" aria-expanded="false" aria-controls="chapters" aria-label="选择章节" title="选择章节">
+          <i class="icon list" aria-hidden="true"></i>
+          <span id="chapterTitle"></span>
+          <i class="icon chevron-down" aria-hidden="true"></i>
+        </button>
+        <button class="plain fullscreen" id="playerExpand" aria-label="全屏播放" title="全屏播放 (F)">
+          <i class="icon expand" aria-hidden="true"></i>
+        </button>
+      </div>
+      <h3 id="chapterHeading" hidden>视频章节</h3>
+      <nav id="chapters" class="chapters" aria-label="跳转到章节" hidden></nav>
+    </div>
+  </dialog>
+  <script id="savedIntros" type="application/json">{}</script>
+  <script src="assets/show.js" defer></script>
+</body>
+</html>

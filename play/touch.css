@@ -1,0 +1,223 @@
+html {
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  --edge: max(12px, env(safe-area-inset-left), env(safe-area-inset-right));
+  --base: max(10px, env(safe-area-inset-bottom));
+  --key: clamp(42px, 12.5vmin, 60px);
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+canvas, .touch-pad, .touch-pad button, .touch-controls button { touch-action: none; }
+button { touch-action: manipulation; }
+.touch-pad {
+  position: fixed;
+  bottom: var(--base);
+  left: var(--edge);
+  display: none;
+  gap: 7px;
+  z-index: 3;
+}
+.touch-pad button {
+  font: 700 clamp(12px, 3vmin, 16px)/1 "PingFang SC", "Microsoft YaHei", sans-serif;
+  width: var(--key);
+  height: var(--key);
+  border: 1px solid #fff8;
+  background: #201f1fc9;
+  color: white;
+  border-radius: 50%;
+  padding: 0;
+  box-shadow: 0 2px 5px #0004;
+}
+.touch-pad [data-key^="Arrow"] { font: 700 21px/1 sans-serif; }
+.touch-pad button.pressed { transform: scale(.94); filter: brightness(1.5); }
+
+/* The Nine */
+body[data-demo="nine"] { height: 100dvh; }
+#game-wrap {
+  flex: none;
+  width: min(100vw, calc(100dvh * 16 / 9), 1536px);
+}
+[data-scene="run"] .touch-pad, [data-scene="boss"] .touch-pad { display: grid; }
+.move { grid-template-columns: repeat(2, 1fr); }
+.action-pad {
+  grid-template-columns: repeat(3, 1fr);
+  left: auto;
+  right: var(--edge);
+}
+[data-demo="nine"] .touch-pad button {
+  color: #ffedc2;
+  background: #281912dd;
+  border: 2px solid #dbb679;
+  box-shadow: inset 0 0 0 2px #281912, inset 0 0 0 3px #b4976b, 0 2px 4px #170e09bd;
+}
+.action-pad [data-key="Space"] { grid-column: 2; }
+[data-demo="nine"] .action-pad [data-key="KeyJ"] { background: #9d3825; }
+[data-demo="nine"] .touch-pad .pressed { background: #f2cc8c; color: #261915; filter: none; }
+@media (orientation: portrait) {
+  body[data-demo="nine"] { --key: clamp(41px, 13.3vw, 66px); }
+  [data-demo="nine"] .touch-pad { bottom: max(var(--base), calc((100dvh - 56.25vw) / 4 - var(--key))); }
+}
+@media (orientation: landscape) and (max-aspect-ratio: 19/10) {
+  [data-demo="nine"] #game-wrap { width: min(92vw, calc(100dvh * 16 / 9)); }
+}
+
+/* 车库 */
+[data-demo="garage"] #stage { height: 100dvh; }
+[data-screen="lobby"] .walk {
+  display: grid;
+  bottom: calc(var(--base) + 66px);
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+.walk button:first-child { grid-column: 2; }
+.walk button:nth-child(2) { grid-column: 1; }
+[data-screen="race"] :is(.steer, .boost) { display: flex; }
+.boost { left: auto; right: var(--edge); }
+[data-demo="garage"] .touch-pad button { border-radius: 13px; font-style: italic; }
+[data-demo="garage"] .touch-pad .pressed, .boost [data-key="Space"] {
+  color: #121312;
+  background: var(--acid);
+  border-color: var(--acid);
+}
+[data-demo="garage"] .lobby-title { top: 15px; left: 18px; }
+[data-demo="garage"] .lobby-title b { font-size: 42px; }
+[data-demo="garage"] .lobby-title span { font-size: 24px; }
+[data-demo="garage"] .lobby-menu {
+  width: min(calc(100% - 32px), 610px);
+  gap: 4px;
+  bottom: var(--base);
+}
+[data-demo="garage"] .lobby-menu button {
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px 0;
+  font-size: clamp(14px, 3.9vmin, 19px);
+  flex: 1;
+}
+[data-demo="garage"] .lobby-menu button :is(i, small),
+[data-demo="garage"] :is(.tools kbd, .hint, .status) { display: none; }
+[data-demo="garage"] .lobby-hint {
+  bottom: calc(var(--base) + 54px);
+  right: 12px;
+  left: auto;
+  transform: none;
+  letter-spacing: 0;
+  padding: 5px;
+}
+[data-demo="garage"] #hud, [data-demo="garage"] .tune {
+  top: 10px;
+  left: var(--edge);
+  width: clamp(205px, 32vw, 290px);
+  gap: 6px;
+  max-height: calc(100dvh - 10px - var(--base));
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+[data-demo="garage"] #hud > * { flex-shrink: 0; }
+[data-demo="garage"] .tune .card { min-height: 80px; max-height: none; }
+[data-demo="garage"] .brand { align-items: center; }
+[data-demo="garage"] .brand b { font-size: 26px; }
+[data-demo="garage"] .tabs button, [data-demo="garage"] .tools button { padding: 8px 0; font-size: 14px; }
+[data-demo="garage"] .card { padding: 10px; }
+[data-demo="garage"] .done {
+  flex: none;
+  position: sticky;
+  bottom: 0;
+  padding: 9px 0;
+  font-size: 16px;
+}
+[data-demo="garage"] .rh-place { top: 12px; left: 14px; }
+[data-demo="garage"] .rh-place b { font-size: 46px; }
+[data-demo="garage"] .rh-place span, [data-demo="garage"] .rh-time { font-size: 16px; }
+[data-demo="garage"] .rh-time { top: 10px; right: 12px; }
+[data-demo="garage"] .rh-speed { bottom: calc(var(--key) + 23px); right: 16px; }
+[data-demo="garage"] .rh-speed b { font-size: 44px; }
+[data-demo="garage"] .rh-nitro { width: 140px; height: 8px; }
+[data-demo="garage"] .rh-keys { display: none; }
+[data-demo="garage"] .rh-count { font-size: 19vmin; }
+[data-demo="garage"] .rh-prompt { font-size: 20px; }
+[data-demo="garage"] .results-card { max-width: 94vw; max-height: 90dvh; overflow-y: auto; }
+@media (orientation: portrait) {
+  [data-demo="garage"] #hud, [data-demo="garage"] .tune {
+    top: auto;
+    bottom: var(--base);
+    width: calc(100% - 2 * var(--edge));
+    max-height: 42dvh;
+  }
+}
+
+/* 街机厅的原生触屏按键也用于横屏 */
+[data-demo="arcade"] {
+  --button-size: clamp(36px, 10vmin, 52px);
+}
+[data-demo="arcade"]:not([data-mode="hall"]) .touch-controls {
+  position: fixed;
+  bottom: calc(var(--base) + 46px);
+  left: var(--edge);
+  right: var(--edge);
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  pointer-events: none;
+}
+[data-demo="arcade"] .touch-controls button {
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  width: var(--button-size);
+  height: var(--button-size);
+  background: #164b84dc;
+  color: white;
+  border: 1px solid #cbe5ffb3;
+  border-radius: 50%;
+  box-shadow: 0 2px 3px #0313327d;
+  padding: 0;
+  font: 700 16px/1 sans-serif;
+  user-select: none;
+}
+[data-demo="arcade"] .dpad {
+  display: grid;
+  grid-template-columns: repeat(3,var(--button-size));
+  gap: 4px;
+  margin-right: auto;
+}
+[data-demo="arcade"] .dpad button { border-radius: 9px; font-size: 21px; }
+[data-demo="arcade"] .dpad button:first-child { grid-column: 2; }
+[data-demo="arcade"] .dpad button:nth-child(2) { grid-column: 1; }
+[data-demo="arcade"] .touch-controls button:active { filter: brightness(1.5); transform: scale(.95); }
+[data-demo="arcade"] .touch-controls .red { background: #cd3345ed; width: 1.3em; height: 1.3em; font-size: var(--button-size); }
+[data-demo="arcade"] .touch-controls .yellow { background: #ad781be8; }
+[data-demo="arcade"] .touch-controls .blue { background: #237bb8e8; }
+[data-demo="arcade"] .toolbar { left: var(--edge); bottom: var(--base); }
+[data-demo="arcade"] #controls-panel { right: var(--edge); bottom: var(--base); z-index: 4; }
+[data-demo="arcade"] #controls-panel:not(.collapsed) { max-height: 85dvh; overflow-y: auto; }
+@media (max-width: 745px) {
+  [data-demo="arcade"] .toolbar button { min-width: 32px; }
+  [data-demo="arcade"] .toolbar button span,
+  [data-demo="arcade"] .toolbar #inspect-model span { display: none; }
+  [data-demo="arcade"] .toolbar { gap: 3px; }
+  [data-demo="arcade"] #controls-panel.collapsed { width: min(25vw, 113px); }
+  [data-demo="arcade"] #controls-panel.collapsed #panel-toggle { padding: 5px; }
+}
+@media (max-width: 359px) {
+  [data-demo="arcade"] { --button-size: 33px; --edge: 8px; }
+  [data-demo="arcade"] .toolbar button { min-width: 29px; }
+}
+
+/* 女巫酒契 */
+[data-demo="witch"] .btn { min-height: 62px; }
+[data-demo="witch"] .titleblock .footline { font-size: 23px; }
+[data-demo="witch"] .titleblock .menu { width: 384px; }
+[data-demo="witch"] .titleblock .menu .btn { min-height: 73px; font-size: 29px; }
+[data-demo="witch"] .actionbar { gap: 10px; padding-inline: 23px; }
+[data-demo="witch"] .coin { width: 64px; height: 64px; }
+[data-demo="witch"] .hintstrip .hk { display: none; }
+@media (orientation: landscape) and (max-height: 540px) {
+  [data-demo="witch"] .titleblock :is(.sigil, .subline, .tdiv, .footline) { display: none; }
+  [data-demo="witch"] .titleblock .titleword { margin: 0 0 20px; }
+  [data-demo="witch"] .menuframe > .panel { padding-block: 35px; }
+}
