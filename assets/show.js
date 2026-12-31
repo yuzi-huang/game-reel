@@ -24,13 +24,13 @@ const films = [
     type: "即时战斗",
     engine: "Unreal Engine 5",
     model: "Opus 5.6",
-    duration: 267.23,
+    duration: 46.017,
     highlight: "大招落刀前的那一格漫画",
     description: "公孙杏提刀迎战石灯怪。上挑、横扫、回旋、下劈，四次出刀各有方向。大招时，镜头从眼神特写切到起跳，落刀的瞬间，整个庭院被刀光点亮。",
     featureLink: ["改前改后", "play/gate-compare.html", "compare"],
-    video: "videos/06-守山门.mp4",
+    video: "videos/06-守山门-A6.mp4",
     composition: "--width: 69%; --focus: 34%; --horizon: 28%; --tablet: 18%; --mobile: 54%; --fade-end: 23%",
-    chapters: [[0, "A6 · 带界面实战"], [46.04, "A1 · 角色走跑"], [92.06, "A2 · 四段连击"], [128.58, "A3 · 石灯怪还击"], [177.2, "A4 · 回旋群攻"], [211.22, "A5 · 大招演出"]]
+    chapters: [[0, "四段连击"], [5, "闪避"], [8, "回旋横扫"], [12, "石灯怪还击"], [18, "大招落刀"], [26, "庭院群战"], [32, "完美闪避"]]
   },
   {
     id: "lantern",
